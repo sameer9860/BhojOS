@@ -1,3 +1,25 @@
 from django.contrib import admin
 
-# Register your models here.
+from .models import Membership, Workspace
+
+
+@admin.register(Workspace)
+class WorkspaceAdmin(admin.ModelAdmin):
+    list_display = ("name", "status", "created_at")
+    list_filter = ("status",)
+    search_fields = ("name", "id")
+    readonly_fields = ("id", "created_at", "updated_at")
+
+
+@admin.register(Membership)
+class MembershipAdmin(admin.ModelAdmin):
+    list_display = (
+        "user",
+        "workspace",
+        "role",
+        "status",
+        "joined_at",
+    )
+    list_filter = ("role", "status")
+    search_fields = ("user__email", "workspace__name")
+    readonly_fields = ("id", "joined_at", "updated_at")
